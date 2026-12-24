@@ -1,51 +1,53 @@
 # Image to Wallpaper
 
-Ứng dụng Android ghép nhiều ảnh thành một hình nền, chạy hoàn toàn trên máy.
+An Android app that combines several images into one wallpaper, entirely on the device.
 
-> Đây là **repo trưng bày**: chỉ có mô tả và một phần code tiêu biểu. Mã nguồn đầy đủ nằm ở repo riêng tư.
+> This is a **showcase repository**: it holds a description and a representative piece of the code. The full source lives in a private repository.
 
 <p>
-  <img src="docs/editor.png" width="240" alt="Màn hình chỉnh sửa">
-  <img src="docs/repeat.png" width="240" alt="Lặp ảnh theo chiều dọc">
-  <img src="docs/mirror.png" width="240" alt="Lặp ảnh kèm lật gương">
+  <img src="docs/main.png" width="200" alt="Start screen">
+  <img src="docs/collage.png" width="200" alt="Auto layout of different images">
+  <img src="docs/editor.png" width="200" alt="Editing a single image">
 </p>
 <p>
-  <img src="docs/grid.png" width="240" alt="Lặp ảnh thành lưới">
-  <img src="docs/grid-mirror.png" width="240" alt="Lưới lật gương">
+  <img src="docs/repeat.png" width="200" alt="Vertical repeat">
+  <img src="docs/mirror.png" width="200" alt="Mirrored repeat">
+  <img src="docs/grid.png" width="200" alt="Grid repeat">
+  <img src="docs/grid-mirror.png" width="200" alt="Mirrored grid">
 </p>
 
-## Tính năng chính
+## Features
 
-- Ghép nhiều ảnh: xếp dọc, xếp ngang hoặc tự động lấp chỗ trống; cắt, lặp ảnh, làm mềm đường nối.
-- Đặt làm hình nền cho màn hình khóa, màn hình chính hoặc cả hai.
-- Tự đổi hình nền theo chu kỳ hoặc mỗi lần mở khóa; có nút đổi nhanh ở thanh thông báo.
-- Hình nền động: GIF, video ngắn, Lottie nằm xen giữa các lớp ảnh.
-- Giao diện tiếng Anh và tiếng Việt.
-- Không xin quyền Internet, không xin quyền đọc bộ nhớ.
+- Combine images: stack them vertically or horizontally, or let auto layout fill the space; crop, tile and soften seams.
+- Set the result as the lock screen wallpaper, the home screen wallpaper, or both.
+- Change the wallpaper automatically on a schedule or on each unlock, with a quick-change button in the notification.
+- Animated wallpaper: GIF, short video and Lottie layers placed between image layers.
+- English and Vietnamese interface.
+- No Internet permission and no storage read permission.
 
-## Công nghệ
+## Tech stack
 
-Kotlin, Jetpack Compose, Material 3, WallpaperService, Lottie. Đã thử trên OPPO Reno6 Z (Android 13).
+Kotlin, Jetpack Compose, Material 3, WallpaperService, Lottie. Tested on an OPPO Reno6 Z (Android 13).
 
-## Case khó: biết màn hình đang hiện hình nào
+## A hard case: knowing which wallpaper is on screen
 
-Android không cho app thường đọc lại hình nền đang đặt (`getDrawable` ném `SecurityException`). Trên máy thử, `getWallpaperInfo()` còn trả về `null` cho chính live wallpaper của app.
+Android does not let an ordinary app read the current wallpaper back (`getDrawable` throws `SecurityException`). On the test device, `getWallpaperInfo()` also returned `null` for the app's own live wallpaper.
 
-Cách xử lý: ghi lại ID mà `setBitmap` trả về, rồi so với `getWallpaperId` của từng màn hình. Khớp thì hiện đúng ảnh đã đặt, không khớp thì ghi là hình nền từ nơi khác.
+The solution: record the ID returned by `setBitmap`, then compare it with `getWallpaperId` for each screen. If they match, the app shows the image it set; if not, it reports a wallpaper set from elsewhere.
 
-## Phần code trích
+## Code excerpt
 
-| File | Nội dung |
+| File | Contents |
 |---|---|
-| `ShuffleBag.kt` | Xáo trộn kiểu "túi": mỗi ảnh hiện một lần trước khi lặp lại, không lặp ảnh ở ranh giới hai lượt |
-| `ShuffleBagTest.kt` | Unit test cho các trường hợp biên |
+| `ShuffleBag.kt` | "Bag" shuffle: every image is shown once before any repeats, and no image repeats across the boundary between two rounds |
+| `ShuffleBagTest.kt` | Unit tests for the edge cases |
 
-Cần JDK 17 trở lên:
+Requires JDK 17 or newer:
 
 ```bash
 ./gradlew test
 ```
 
-## Cách làm
+## How it was built
 
-Dự án được phát triển với hỗ trợ của AI. Tôi phụ trách yêu cầu, kiểm thử và quyết định thiết kế.
+The project was developed with AI assistance. I owned the requirements, testing and design decisions.
