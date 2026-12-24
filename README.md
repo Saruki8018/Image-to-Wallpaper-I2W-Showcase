@@ -2,8 +2,6 @@
 
 An Android app that combines several images into one wallpaper, entirely on the device.
 
-> This is a **showcase repository**: it holds a description and a representative piece of the code. The full source lives in a private repository.
-
 <p>
   <img src="docs/main.png" width="200" alt="Start screen">
   <img src="docs/collage.png" width="200" alt="Auto layout of different images">
